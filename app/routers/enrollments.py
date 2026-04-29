@@ -9,7 +9,6 @@ router = APIRouter(prefix="/enrollments", tags=["Enrollments"])
 @router.post("/", response_model=schemas.EnrollmentResponse)
 async def create_enrollment(
     enrollment: schemas.EnrollmentCreate, 
-    db: AsyncSession = Depends(database.get_db),
-    current_user: User = Depends(auth.get_current_user)
+    db: AsyncSession = Depends(database.get_db)
 ):
     return await crud.create_enrollment(db=db, enrollment=enrollment)
